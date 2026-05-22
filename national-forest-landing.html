@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redwood Sanctuary • National Forest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@300;400;500&amp;display=swap');
+    
+    :root {
+      --forest-900: #120f0c;
+      --forest-800: #1f1914;
+      --forest-700: #2f251c;
+      --forest-600: #463728;
+      --forest-500: #5c4a38;
+      --forest-400: #7d664f;
+      --sage-600: #3a4733;
+      --sage-500: #4a5c42;
+      --clay-600: #8d5f3e;
+      --bark: #3f2e1e;
+      --cream: #f4f1e9;
+    }
+
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+    }
+    
+    .heading-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .earth-bg {
+      background-color: #f4f1e9;
+    }
+
+    .section-header {
+      font-size: 3.2rem;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .forest-gradient {
+      background: linear-gradient(180deg, #120f0c 0%, #1f1914 100%);
+    }
+
+    .parallax-layer {
+      transition: transform 0.1s ease-out;
+      will-change: transform;
+    }
+
+    .full-bleed {
+      height: 100vh;
+      min-height: 100vh;
+    }
+
+    .nav-scrolled {
+      background-color: rgba(31, 25, 20, 0.95);
+      backdrop-filter: blur(12px);
+    }
+
+    .animal-card, .tree-card, .airbnb-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .animal-card:hover, .tree-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    }
+
+    .airbnb-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+
+    .leaf {
+      position: absolute;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .leaf-float {
+      animation: leafDrift 18s ease-in-out infinite;
+    }
+
+    @keyframes leafDrift {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(12px, -18px) rotate(8deg); }
+      50% { transform: translate(-8px, -32px) rotate(-6deg); }
+      75% { transform: translate(18px, -14px) rotate(4deg); }
+    }
+
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .subtle-parallax {
+      transition: transform 0.05s linear;
+    }
+
+    .moss-text {
+      color: #4a5c42;
+    }
+
+    .bark-text {
+      color: #3f2e1e;
+    }
+
+    .forest-btn {
+      background-color: #3a4733;
+      transition: all 0.3s ease;
+    }
+    
+    .forest-btn:hover {
+      background-color: #2f3a28;
+      transform: translateY(-1px);
+    }
+
+    .clay-btn {
+      background-color: #8d5f3e;
+    }
+
+    .clay-btn:hover {
+      background-color: #7a5135;
+    }
+
+    .nature-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #7d664f, transparent);
+    }
+
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cabin-img {
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    
+    .airbnb-card:hover .cabin-img {
+      transform: scale(1.08);
+    }
+
+    .section-bg-texture {
+      background-image: 
+        linear-gradient(rgba(31, 25, 20, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 25, 20, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-[#f4f1e9] text-[#1f1914] overflow-x-hidden">
+  <!-- Navigation -->
+  <nav id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#1f1914]/90 backdrop-blur-lg border-b border-white/10">
+    <div class="max-w-screen-2xl mx-auto">
+      <div class="flex items-center justify-between px-8 h-20">
+        <div class="flex items-center gap-x-3">
+          <div class="w-9 h-9 bg-[#4a5c42] rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-tree text-[#f4f1e9] text-xl"></i>
+          </div>
+          <div>
+            <span class="font-semibold text-2xl tracking-tighter text-white">Redwood</span>
+            <span class="font-light text-xl text-[#a68c6b]">Sanctuary</span>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-x-10 text-sm font-medium">
+          <a href="#animals" class="text-white/90 hover:text-white transition-colors">Wildlife</a>
+          <a href="#trees" class="text-white/90 hover:text-white transition-colors">The Giants</a>
+          <a href="#stays" class="text-white/90 hover:text-white transition-colors">Where to Stay</a>
+        </div>
+
+        <div class="flex items-center gap-x-3">
+          <button onclick="document.getElementById('stays').scrollIntoView({ behavior: 'smooth' })" 
+                  class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-sm font-medium transition-all flex items-center gap-x-2 border border-white/20">
+            <span>Explore Stays</span>
+          </button>
+          <button onclick="document.getElementById('stays').scrollIntoView({ behavior: 'smooth' })" 
+                  class="hidden sm:flex px-6 py-2.5 rounded-full bg-[#4a5c42] hover:bg-[#3a4733] text-white text-sm font-semibold transition-all items-center gap-x-2">
+            <span>Book Your Escape</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO - Full Bleed with Parallax + Interior Animations -->
+  <section id="hero" class="full-bleed relative flex items-center justify-center overflow-hidden">
+    <!-- Parallax Background Layers -->
+    <div id="hero-bg" 
+         class="absolute inset-0 bg-cover bg-center parallax-bg"
+         style="background-image: url('https://picsum.photos/id/1018/2000/1200');">
+    </div>
+    
+    <!-- Dark overlay for readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/70"></div>
+    
+    <!-- Interior atmospheric layers -->
+    <div class="absolute inset-0 bg-[radial-gradient(#1f1914_0.8px,transparent_1px)] bg-[length:4px_4px] opacity-40"></div>
+    
+    <!-- Floating leaves / interior animation elements -->
+    <div class="absolute inset-0 pointer-events-none">
+      <!-- Leaf 1 -->
+      <div class="leaf leaf-float" style="left: 12%; top: 18%; animation-delay: -2s; font-size: 42px; color: #4a5c42;">
+        <i class="fa-solid fa-leaf"></i>
+      </div>
+      <!-- Leaf 2 -->
+      <div class="leaf leaf-float" style="left: 78%; top: 32%; animation-delay: -7s; font-size: 31px; color: #7d664f;">
+        <i class="fa-solid fa-leaf"></i>
+      </div>
+      <!-- Leaf 3 -->
+      <div class="leaf leaf-float" style="left: 24%; top: 65%; animation-delay: -14s; font-size: 48px; color: #a68c6b;">
+        <i class="fa-solid fa-leaf"></i>
+      </div>
+      <!-- Leaf 4 -->
+      <div class="leaf leaf-float" style="left: 66%; top: 71%; animation-delay: -11s; font-size: 26px; color: #5c4a38;">
+        <i class="fa-solid fa-leaf"></i>
+      </div>
+      <!-- Subtle mist layer -->
+      <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/50 to-transparent"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl px-6 text-center">
+      <div class="inline-flex items-center gap-x-2 px-4 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-6">
+        <div class="w-2 h-2 bg-[#a68c6b] rounded-full animate-pulse"></div>
+        <span class="text-white/90 text-sm tracking-[3px] font-medium">EST. 1908 • NORTHERN CALIFORNIA</span>
+      </div>
+      
+      <h1 class="text-white text-7xl md:text-8xl lg:text-[92px] leading-[0.92] heading-serif tracking-[-4.2px] mb-4">
+        Redwood<br>National Forest
+      </h1>
+      
+      <p class="max-w-md mx-auto text-xl md:text-2xl text-white/85 font-light tracking-tight mb-10">
+        Where time slows, giants rise, and the wild still whispers.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="document.getElementById('animals').scrollIntoView({ behavior: 'smooth' })" 
+                class="group w-full sm:w-auto px-10 py-4 rounded-2xl bg-white text-[#1f1914] font-semibold text-lg flex items-center justify-center gap-x-3 hover:bg-[#f4f1e9] active:scale-[0.985] transition-all shadow-2xl">
+          <span>Meet the Residents</span>
+          <i class="fa-solid fa-arrow-right group-hover:translate-x-0.5 transition"></i>
+        </button>
+        
+        <button onclick="document.getElementById('stays').scrollIntoView({ behavior: 'smooth' })" 
+                class="w-full sm:w-auto px-9 py-4 rounded-2xl border border-white/70 text-white font-medium text-lg flex items-center justify-center gap-x-3 hover:bg-white/10 transition-all">
+          <span>Find Your Cabin</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-y-1.5 text-white/60 text-xs tracking-[3px]">
+      <span>SCROLL TO BEGIN</span>
+      <div class="w-px h-8 bg-white/30"></div>
+      <i class="fa-solid fa-chevron-down animate-bounce text-base"></i>
+    </div>
+  </section>
+
+  <!-- TRUST BAR / QUICK STATS -->
+  <div class="border-b border-[#d4c9b3] bg-white/60 backdrop-blur">
+    <div class="max-w-screen-2xl mx-auto px-8 py-5">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 text-center">
+        <div>
+          <div class="text-3xl font-semibold text-[#3f2e1e]">1,200</div>
+          <div class="text-xs uppercase tracking-[2px] text-[#7d664f] mt-px">Years of Ancient Growth</div>
+        </div>
+        <div>
+          <div class="text-3xl font-semibold text-[#3f2e1e]">380 ft</div>
+          <div class="text-xs uppercase tracking-[2px] text-[#7d664f] mt-px">Tallest Living Tree</div>
+        </div>
+        <div>
+          <div class="text-3xl font-semibold text-[#3f2e1e]">45,000</div>
+          <div class="text-xs uppercase tracking-[2px] text-[#7d664f] mt-px">Acres Protected</div>
+        </div>
+        <div>
+          <div class="text-3xl font-semibold text-[#3f2e1e]">98%</div>
+          <div class="text-xs uppercase tracking-[2px] text-[#7d664f] mt-px">Old-Growth Remaining</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANIMALS SECTION -->
+  <section id="animals" class="max-w-screen-2xl mx-auto px-8 pt-20 pb-16">
+    <div class="flex flex-col md:flex-row md:items-end gap-y-3 justify-between mb-12">
+      <div>
+        <span class="uppercase text-[#7d664f] text-sm tracking-[3px] font-medium">Wildlife</span>
+        <h2 class="section-header heading-serif text-[#1f1914]">Meet the<br>Residents</h2>
+      </div>
+      <p class="max-w-xs text-[#463728] text-[15px]">
+        The forest is home to remarkable creatures that have thrived here for millennia.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-5">
+      <!-- Animal Cards -->
+      <div class="animal-card group bg-white rounded-3xl overflow-hidden border border-[#d4c9b3] shadow-sm">
+        <div class="relative h-56">
+          <img src="https://picsum.photos/id/1005/600/600" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Roosevelt Elk">
+          <div class="absolute top-4 right-4 px-3 py-1 text-xs font-medium bg-white/90 backdrop-blur rounded-full text-[#3f2e1e]">Mammal</div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-xl">Roosevelt Elk</h3>
+            <span class="text-xs px-2.5 py-0.5 bg-[#f4f1e9] rounded text-[#5c4a38]">Bull</span>
+          </div>
+          <p class="text-sm mt-2 text-[#463728]">Majestic herds graze the meadows at dawn. Males can reach 1,000 lbs with antlers spanning 5 feet.</p>
+          <div class="mt-4 pt-4 border-t text-xs flex items-center text-[#7d664f]">
+            <i class="fa-solid fa-paw mr-2"></i>
+            <span>Population: ~4,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="animal-card group bg-white rounded-3xl overflow-hidden border border-[#d4c9b3] shadow-sm">
+        <div class="relative h-56">
+          <img src="https://picsum.photos/id/1036/600/600" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Black Bear">
+          <div class="absolute top-4 right-4 px-3 py-1 text-xs font-medium bg-white/90 backdrop-blur rounded-full text-[#3f2e1e]">Mammal</div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-xl">Black Bear</h3>
+            <span class="text-xs px-2.5 py-0.5 bg-[#f4f1e9] rounded text-[#5c4a38]">Ursus</span>
+          </div>
+          <p class="text-sm mt-2 text-[#463728]">Solitary and intelligent. These bears fish for salmon and forage berries in the understory.</p>
+          <div class="mt-4 pt-4 border-t text-xs flex items-center text-[#7d664f]">
+            <i class="fa-solid fa-paw mr-2"></i>
+            <span>~350 individuals</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="animal-card group bg-white rounded-3xl overflow-hidden border border-[#d4c9b3] shadow-sm">
+        <div class="relative h-56">
+          <img src="https://picsum.photos/id/251/600/600" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Spotted Owl">
+          <div class="absolute top-4 right-4 px-3 py-1 text-xs font-medium bg-white/90 backdrop-blur rounded-full text-[#3f2e1e]">Bird</div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-xl">Northern Spotted Owl</h3>
+            <span class="text-xs px-2.5 py-0.5 bg-[#f4f1e9] rounded text-[#5c4a38]">Raptor</span>
+          </div>
+          <p class="text-sm mt-2 text-[#463728]">Nocturnal guardian of the old growth. Their calls echo through the misty canopy at night.</p>
+          <div class="mt-4 pt-4 border-t text-xs flex items-center text-[#7d664f]">
+            <i class="fa-solid fa-paw mr-2"></i>
+            <span>Threatened species</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="animal-card group bg-white rounded-3xl overflow-hidden border border-[#d4c9b3] shadow-sm">
+        <div class="relative h-56">
+          <img src="https://picsum.photos/id/201/600/600" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="River Otter">
+          <div class="absolute top-4 right-4 px-3 py-1 text-xs font-medium bg-white/90 backdrop-blur rounded-full text-[#3f2e1e]">Mammal</div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-xl">River Otter</h3>
+            <span class="text-xs px-2.5 py-0.5 bg-[#f4f1e9] rounded text-[#5c4a38]">Mustelid</span>
+          </div>
+          <p class="text-sm mt-2 text-[#463728]">Playful swimmers of the clear streams. Often seen sliding down muddy banks into the water.</p>
+          <div class="mt-4 pt-4 border-t text-xs flex items-center text-[#7d664f]">
+            <i class="fa-solid fa-paw mr-2"></i>
+            <span>Thriving population</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="animal-card group bg-white rounded-3xl overflow-hidden border border-[#d4c9b3] shadow-sm">
+        <div class="relative h-56">
+          <img src="https://picsum.photos/id/133/600/600" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Banana Slug">
+          <div class="absolute top-4 right-4 px-3 py-1 text-xs font-medium bg-white/90 backdrop-blur rounded-full text-[#3f2e1e]">Mollusk</div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-xl">Banana Slug</h3>
+            <span class="text-xs px-2.5 py-0.5 bg-[#f4f1e9] rounded text-[#5c4a38]">Native</span>
+          </div>
+          <p class="text-sm mt-2 text-[#463728]">Iconic forest floor recycler. Bright yellow and surprisingly fast for a slug.</p>
+          <div class="mt-4 pt-4 border-t text-xs flex items-center text-[#7d664f]">
+            <i class="fa-solid fa-paw mr-2"></i>
+            <span>Up to 10 inches long</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="animal-card group bg-white rounded-3xl overflow-hidden border border-[#d4c9b3] shadow-sm">
+        <div class="relative h-56">
+          <img src="https://picsum.photos/id/29/600/600" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Marbled Murrelet">
+          <div class="absolute top-4 right-4 px-3 py-1 text-xs font-medium bg-white/90 backdrop-blur rounded-full text-[#3f2e1e]">Seabird</div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-xl">Marbled Murrelet</h3>
+            <span class="text-xs px-2.5 py-0.5 bg-[#f4f1e9] rounded text-[#5c4a38]">Rare</span>
+          </div>
+          <p class="text-sm mt-2 text-[#463728]">Mysterious seabird that nests high in the mossy branches of ancient redwoods.</p>
+          <div class="mt-4 pt-4 border-t text-xs flex items-center text-[#7d664f]">
+            <i class="fa-solid fa-paw mr-2"></i>
+            <span>Endangered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREES SECTION - Parallax & Atmospheric -->
+  <section id="trees" class="relative overflow-hidden">
+    <!-- Parallax background layer -->
+    <div class="absolute inset-0 bg-cover bg-center parallax-bg subtle-parallax" id="trees-bg"
+         style="background-image: url('https://picsum.photos/id/160/2000/1400'); background-position: center 30%;">
+    </div>
+    
+    <div class="absolute inset-0 bg-gradient-to-b from-[#1f1914]/90 via-[#1f1914]/85 to-[#1f1914]/95"></div>
+
+    <div class="relative max-w-screen-2xl mx-auto px-8 py-20">
+      <div class="max-w-2xl mb-14">
+        <span class="uppercase tracking-[3px] text-[#a68c6b] text-sm font-medium">The Canopy</span>
+        <h2 class="section-header heading-serif text-white">Guardians of<br>Time</h2>
+        <p class="mt-4 text-lg text-white/75 max-w-md">Some of these living beings were already ancient when the pyramids were built.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tree Cards -->
+        <div class="tree-card bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-7 text-white hover:bg-white/10 transition-all">
+          <div class="flex items-center gap-x-4">
+            <div class="w-12 h-12 bg-[#4a5c42] rounded-2xl flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-tree text-3xl"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-3xl tracking-tighter">Coast Redwood</h4>
+              <div class="text-[#a68c6b] text-sm">Sequoia sempervirens</div>
+            </div>
+          </div>
+          <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+            <div>
+              <div class="text-3xl font-semibold">380 ft</div>
+              <div class="text-[10px] uppercase tracking-widest text-white/50 mt-0.5">Height</div>
+            </div>
+            <div>
+              <div class="text-3xl font-semibold">2,000</div>
+              <div class="text-[10px] uppercase tracking-widest text-white/50 mt-0.5">Years Old</div>
+            </div>
+            <div>
+              <div class="text-3xl font-semibold">26 ft</div>
+              <div class="text-[10px] uppercase tracking-widest text-white/50 mt-0.5">Diameter</div>
+            </div>
+          </div>
+          <div class="mt-7 text-sm text-white/70 leading-snug">The tallest living organisms on Earth. Their bark is fire-resistant and their crowns create entire ecosystems.</div>
+        </div>
+
+        <div class="tree-card bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-7 text-white hover:bg-white/10 transition-all">
+          <div class="flex items-center gap-x-4">
+            <div class="w-12 h-12 bg-[#5c4a38] rounded-2xl flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-tree text-3xl"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-3xl tracking-tighter">Douglas Fir</h4>
+              <div class="text-[#a68c6b] text-sm">Pseudotsuga menziesii</div>
+            </div>
+          </div>
+          <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+            <div>
+              <div class="text-3xl font-semibold">330 ft</div>
+              <div class="text-[10px] uppercase tracking-widest text-white/50 mt-0.5">Height</div>
+            </div>
+            <div>
+              <div class="text-3xl font-semibold">1,300</div>
+              <div class="text-[10px] uppercase tracking-widest text-white/50 mt-0.5">Years Old</div>
+            </div>
+            <div>
+              <div class="text-3xl font-semibold">8 ft</div>
+              <div class="text-[10px] uppercase tracking-widest text-white/50 mt-0.5">Diameter</div>
+            </div>
+          </div>
+          <div class="mt-7 text-sm text-white/70 leading-snug">Iconic conifer with distinctive cones and thick furrowed bark. Home to countless mosses and lichens.</div>
+        </div>
+
+        <div class="tree-card bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-7 text-white hover:bg-white/10 transition-all">
+          <div class="flex items-center gap-x-4">
+            <div class="w-12 h-12 bg-[#7d664f] rounded-2xl flex items-center justify-center flex-shrink-0">
+              <i class="fa-solid fa-tree text-3xl"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-3xl tracking-tighter">Western Hemlock</h4>
+              <div class="text-[#a68c6b] text-sm">Tsuga heterophylla</div>
+            </div>
+          </div>
+          <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+            <div>
+              <div class="text-3xl font-semibold">200 ft</div>
+              <div class="text-[10px] uppercase tracking-widest text-white/50 mt-0.5">Height</div>
+            </div>
+            <div>
+              <div class="text-3xl font-semibold">700</div>
+              <div class="text-[10px] uppercase tracking-widest text-white/50 mt-0.5">Years Old</div>
+            </div>
+            <div>
+              <div class="text-3xl font-semibold">6 ft</div>
+              <div class="text-[10px] uppercase tracking-widest text-white/50 mt-0.5">Diameter</div>
+            </div>
+          </div>
+          <div class="mt-7 text-sm text-white/70 leading-snug">The most shade-tolerant of the giants. Its delicate foliage filters soft light onto the forest floor.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AIRBNB / STAYS SECTION -->
+  <section id="stays" class="max-w-screen-2xl mx-auto px-8 pt-20 pb-24">
+    <div class="flex flex-col lg:flex-row lg:items-end gap-y-4 justify-between mb-10">
+      <div>
+        <span class="text-[#7d664f] uppercase tracking-[3px] text-sm font-medium">Escape Into the Wild</span>
+        <h2 class="section-header heading-serif">Nearby Stays</h2>
+      </div>
+      <div>
+        <p class="text-[#463728] max-w-sm">Thoughtfully designed cabins and treehouses just minutes from the trailheads.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Airbnb Card 1 -->
+      <div class="airbnb-card group bg-white border border-[#d4c9b3] rounded-3xl overflow-hidden flex flex-col">
+        <div class="relative h-56">
+          <img src="https://picsum.photos/id/1016/800/600" alt="Fernwood Cabin" 
+               class="cabin-img w-full h-full object-cover">
+          <div class="absolute top-4 left-4">
+            <div class="px-3 py-1 text-xs font-semibold bg-white rounded-full shadow flex items-center gap-x-1">
+              <span class="text-emerald-600">★</span>
+              <span class="text-[#3f2e1e]">Superhost</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/70 text-white text-xs flex items-center gap-x-1">
+            <i class="fa-solid fa-map-marker-alt text-xs"></i>
+            <span>1.2 mi</span>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-semibold text-xl tracking-tight">Fernwood Cabin</h4>
+              <div class="text-[#7d664f] text-sm">Mill Creek • 2 guests</div>
+            </div>
+            <div class="text-right">
+              <div class="font-semibold text-xl tabular-nums">$189</div>
+              <div class="text-xs -mt-px text-[#7d664f]">/ night</div>
+            </div>
+          </div>
+          
+          <div class="flex-1 flex items-end">
+            <div class="flex w-full items-center justify-between pt-4 border-t mt-4">
+              <div class="flex items-center gap-x-1 text-sm">
+                <div class="flex text-amber-500">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <span class="font-medium">4.98</span>
+                <span class="text-[#7d664f]">(214)</span>
+              </div>
+              <button class="px-5 py-2 text-sm font-semibold rounded-full bg-[#3a4733] text-white hover:bg-[#2f3a28] transition-all">View listing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Airbnb Card 2 -->
+      <div class="airbnb-card group bg-white border border-[#d4c9b3] rounded-3xl overflow-hidden flex flex-col">
+        <div class="relative h-56">
+          <img src="https://picsum.photos/id/1033/800/600" alt="Moss & Stone Lodge" 
+               class="cabin-img w-full h-full object-cover">
+          <div class="absolute top-4 left-4">
+            <div class="px-3 py-1 text-xs font-semibold bg-white rounded-full shadow flex items-center gap-x-1">
+              <span class="text-emerald-600">★</span>
+              <span class="text-[#3f2e1e]">Superhost</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/70 text-white text-xs flex items-center gap-x-1">
+            <i class="fa-solid fa-map-marker-alt text-xs"></i>
+            <span>3.8 mi</span>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-semibold text-xl tracking-tight">Moss & Stone Lodge</h4>
+              <div class="text-[#7d664f] text-sm">Prairie Creek • 6 guests</div>
+            </div>
+            <div class="text-right">
+              <div class="font-semibold text-xl tabular-nums">$275</div>
+              <div class="text-xs -mt-px text-[#7d664f]">/ night</div>
+            </div>
+          </div>
+          
+          <div class="flex-1 flex items-end">
+            <div class="flex w-full items-center justify-between pt-4 border-t mt-4">
+              <div class="flex items-center gap-x-1 text-sm">
+                <div class="flex text-amber-500">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <span class="font-medium">4.93</span>
+                <span class="text-[#7d664f]">(87)</span>
+              </div>
+              <button class="px-5 py-2 text-sm font-semibold rounded-full bg-[#3a4733] text-white hover:bg-[#2f3a28] transition-all">View listing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Airbnb Card 3 -->
+      <div class="airbnb-card group bg-white border border-[#d4c9b3] rounded-3xl overflow-hidden flex flex-col">
+        <div class="relative h-56">
+          <img src="https://picsum.photos/id/160/800/600" alt="Canopy Treehouse" 
+               class="cabin-img w-full h-full object-cover">
+          <div class="absolute top-4 left-4">
+            <div class="px-3 py-1 text-xs font-semibold bg-white rounded-full shadow flex items-center gap-x-1">
+              <span class="text-emerald-600">★</span>
+              <span class="text-[#3f2e1e]">Superhost</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/70 text-white text-xs flex items-center gap-x-1">
+            <i class="fa-solid fa-map-marker-alt text-xs"></i>
+            <span>0.9 mi</span>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-semibold text-xl tracking-tight">The Canopy Treehouse</h4>
+              <div class="text-[#7d664f] text-sm">Tall Trees Grove • 2 guests</div>
+            </div>
+            <div class="text-right">
+              <div class="font-semibold text-xl tabular-nums">$340</div>
+              <div class="text-xs -mt-px text-[#7d664f]">/ night</div>
+            </div>
+          </div>
+          
+          <div class="flex-1 flex items-end">
+            <div class="flex w-full items-center justify-between pt-4 border-t mt-4">
+              <div class="flex items-center gap-x-1 text-sm">
+                <div class="flex text-amber-500">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <span class="font-medium">4.99</span>
+                <span class="text-[#7d664f]">(132)</span>
+              </div>
+              <button class="px-5 py-2 text-sm font-semibold rounded-full bg-[#3a4733] text-white hover:bg-[#2f3a28] transition-all">View listing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Airbnb Card 4 -->
+      <div class="airbnb-card group bg-white border border-[#d4c9b3] rounded-3xl overflow-hidden flex flex-col">
+        <div class="relative h-56">
+          <img src="https://picsum.photos/id/251/800/600" alt="Riverbend Retreat" 
+               class="cabin-img w-full h-full object-cover">
+          <div class="absolute top-4 left-4">
+            <div class="px-3 py-1 text-xs font-semibold bg-white rounded-full shadow flex items-center gap-x-1">
+              <span class="text-emerald-600">★</span>
+              <span class="text-[#3f2e1e]">Superhost</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/70 text-white text-xs flex items-center gap-x-1">
+            <i class="fa-solid fa-map-marker-alt text-xs"></i>
+            <span>4.3 mi</span>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-semibold text-xl tracking-tight">Riverbend Retreat</h4>
+              <div class="text-[#7d664f] text-sm">Elk Meadow • 4 guests</div>
+            </div>
+            <div class="text-right">
+              <div class="font-semibold text-xl tabular-nums">$165</div>
+              <div class="text-xs -mt-px text-[#7d664f]">/ night</div>
+            </div>
+          </div>
+          
+          <div class="flex-1 flex items-end">
+            <div class="flex w-full items-center justify-between pt-4 border-t mt-4">
+              <div class="flex items-center gap-x-1 text-sm">
+                <div class="flex text-amber-500">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <span class="font-medium">4.87</span>
+                <span class="text-[#7d664f]">(196)</span>
+              </div>
+              <button class="px-5 py-2 text-sm font-semibold rounded-full bg-[#3a4733] text-white hover:bg-[#2f3a28] transition-all">View listing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-8">
+      <button class="inline-flex items-center gap-x-2 text-sm font-medium px-6 py-3 rounded-2xl border border-[#d4c9b3] hover:bg-white transition-colors">
+        <span>Browse all 42 nearby stays</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="border-t border-[#d4c9b3] bg-[#1f1914] text-white py-16">
+    <div class="max-w-xl mx-auto text-center px-6">
+      <h3 class="heading-serif text-4xl">The forest is calling.</h3>
+      <p class="mt-3 text-white/70">Book your stay among the giants this season.</p>
+      
+      <button onclick="document.getElementById('stays').scrollIntoView({ behavior: 'smooth' })" 
+              class="mt-8 px-10 py-4 rounded-2xl bg-[#4a5c42] hover:bg-[#3a4733] font-semibold text-lg transition-all flex items-center gap-x-3 mx-auto">
+        Reserve Your Cabin
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <footer class="bg-[#120f0c] text-[#7d664f] py-6 text-xs">
+    <div class="max-w-screen-2xl mx-auto px-8 flex flex-col md:flex-row md:items-center justify-between gap-y-1">
+      <div>© 2026 Redwood Sanctuary • National Forest Service</div>
+      <div class="flex gap-x-6">
+        <div>Trail conditions</div>
+        <div>Permits</div>
+        <div>Leave No Trace</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind config
+    function initTailwind() {
+      document.documentElement.style.setProperty('--accent', '#4a5c42');
+      
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['Playfair Display', 'Georgia', 'serif']
+            }
+          }
+        }
+      };
+    }
+
+    // Navigation scroll effect
+    function initNav() {
+      const nav = document.getElementById('nav');
+      
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) {
+          nav.classList.add('nav-scrolled');
+        } else {
+          nav.classList.remove('nav-scrolled');
+        }
+      });
+    }
+
+    // Parallax effect for hero background
+    function initParallax() {
+      const heroBg = document.getElementById('hero-bg');
+      const treesBg = document.getElementById('trees-bg');
+      
+      let ticking = false;
+      
+      function updateParallax() {
+        const scrollY = window.scrollY;
+        
+        // Hero subtle parallax
+        if (heroBg) {
+          const heroOffset = Math.min(scrollY * 0.28, 180);
+          heroBg.style.transform = `translateY(${heroOffset}px)`;
+        }
+        
+        // Trees section parallax (slower)
+        if (treesBg) {
+          const rect = treesBg.getBoundingClientRect();
+          const offset = (window.innerHeight - rect.top) * 0.06;
+          treesBg.style.transform = `translateY(${Math.max(0, offset)}px)`;
+        }
+        
+        ticking = false;
+      }
+      
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    // Scroll reveal animations
+    function initScrollReveals() {
+      const reveals = document.querySelectorAll('.animal-card, .tree-card, .airbnb-card');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = Math.random() * 180 + 'ms';
+            entry.target.classList.add('scroll-reveal', 'visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -60px 0px'
+      });
+      
+      reveals.forEach(el => {
+        el.classList.add('scroll-reveal');
+        observer.observe(el);
+      });
+    }
+
+    // Subtle interior floating leaves animation already handled via CSS
+    // Bonus: random gentle movement on some leaves
+    function enhanceLeaves() {
+      const leaves = document.querySelectorAll('.leaf');
+      leaves.forEach((leaf, i) => {
+        const randomDuration = 16 + Math.random() * 11;
+        leaf.style.animationDuration = randomDuration + 's';
+        
+        // Gentle mouse parallax on hero leaves
+        const hero = document.getElementById('hero');
+        if (hero) {
+          hero.addEventListener('mousemove', (e) => {
+            const rect = hero.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+            const y = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+            
+            const factor = (i % 2 === 0) ? 1 : -1;
+            leaf.style.transform = `translate(${x * factor * 0.8}px, ${y * factor * 0.6}px)`;
+          });
+        }
+      });
+    }
+
+    // Smooth scroll for nav links (in case of future additions)
+    function initSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    // Keyboard accessibility for hero CTA
+    function initKeyboard() {
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+          e.preventDefault();
+          const stays = document.getElementById('stays');
+          stays.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
+    // Main initialization
+    function init() {
+      initTailwind();
+      initNav();
+      initParallax();
+      initScrollReveals();
+      enhanceLeaves();
+      initSmoothScroll();
+      initKeyboard();
+      
+      // Optional: console log for developers
+      console.log('%c[Redwood Sanctuary] National Forest landing page initialized with parallax & animations.', 'color:#7d664f');
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
